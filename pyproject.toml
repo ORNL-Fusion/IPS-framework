@@ -43,11 +43,10 @@ dependencies = [
   "configobj",
   "psutil",
   "rich",      # for advanced output formatting/logging
-  # CHECK DASK VERSIONS ON NERSC PERLMUTTER - this is what matters
-  "dask",
-  #"dask==2022.10.0",
-  #"dask==2023.12.1", # TODO need a version compatible with 3.8
-  "distributed",
+  # submit_dask_tasks() calls Client.forward_logging(), added in distributed
+  # 2023.4.0, and Client.register_plugin(), added in 2023.9.2 and called unconditionally.
+  "dask>=2023.9.2",
+  "distributed>=2023.9.2",
 ]
 
 [dependency-groups]
