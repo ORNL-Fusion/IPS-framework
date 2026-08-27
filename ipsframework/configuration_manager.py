@@ -11,7 +11,7 @@ import tempfile
 import time
 import uuid
 from collections.abc import Iterable
-from multiprocessing import Process, Queue, set_start_method
+from multiprocessing import Process, Queue, get_all_start_methods, set_start_method
 from typing import Any
 
 from configobj import ConfigObj
@@ -20,9 +20,9 @@ from .component_registry import ComponentID, ComponentRegistry
 from .ips_logging import IpsLogger
 from .services import ServicesProxy
 
-# Try using fork for starting subprocesses, this is the default on
-# Linux but not macOS with python >= 3.8
-if sys.platform == 'darwin':
+# 'fork' stopped being the platform default on macOS with Python 3.8 ('spawn') and 
+# on Linux with Python 3.14 ('forkserver')
+if 'fork' in get_all_start_methods():
     try:
         set_start_method('fork')
     except RuntimeError:
